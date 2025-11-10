@@ -1,0 +1,16 @@
+services:
+  database:
+    image: postgres:17.0
+    container_name: car_booking_database_container
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: maria
+      POSTGRES_PASSWORD: maria
+      POSTGRES_DB: carbookingdb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  db_data:
